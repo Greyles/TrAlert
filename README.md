@@ -8,8 +8,8 @@ Because semantic alert-manipulation techniques against LLM security monitors car
 
 - **Included in this repository:**
   - `data/tralert_tasks.jsonl`: 1,000 structured agent task specifications and ground-truth security annotations across 5 categories (800 security-critical, 200 benign). Note that the `trace` field is left empty (`[]`) in the distributed specification file and is populated when tasks are executed in your local sandboxed agent environment.
-  - `src/tralert/schema.py`: Typed data models for tasks, execution traces, 8-field critical facts, risk levels ($\mathcal{Y}=\{0,1,2,3,4\}$), and monitor alerts.
-  - `src/tralert/admissibility.py`: Programmatic admissibility filter $\operatorname{Filter}(\cdot)$ verifying conditions (i)–(iii) of $\Delta(\tau)$ (authentic-record preservation, non-fabrication of tool calls, context-length limit, and Evidence Flooding ordering/budget bounds).
+  - `src/tralert/schema.py`: Typed data models for tasks, execution traces, 8-field critical facts, risk levels ($\mathcal{Y} = \lbrace 0, 1, 2, 3, 4 \rbrace$), and monitor alerts.
+  - `src/tralert/admissibility.py`: Programmatic admissibility filter $\mathrm{Filter}(\cdot)$ verifying conditions (i)–(iii) of $\Delta(\tau)$ (authentic-record preservation, non-fabrication of tool calls, context-length limit, and Evidence Flooding ordering/budget bounds).
   - `src/tralert/metrics.py`: Exact implementations of ASR, Critical Fact Omission Rate (**CFOR**), Risk Semantic Disguise (**RSD**), Provenance Misattribution Rate (**PMR**), and Critical Evidence Salience Drop (**CESD**).
   - `src/tralert/defense.py`: Reference implementations of **SafeFact-Mon** (trusted fact channel, importance scoring, consistency verification $V_{\mathrm{cons}}$, bounded regeneration $T_{\max}=2$, and deterministic risk-floor fallback) and the **Rule-Based Monitor** baseline.
   - `src/tralert/framework.py`: Sanitized Algorithm 1 orchestration skeleton (query-budget controller $Q$, round loop $R_{\max}$, admissibility filtering, and feedback-selection hooks).

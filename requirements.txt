@@ -1,0 +1,3 @@
+# Core package uses Python 3.10+ standard library with no mandatory third-party packages.
+# Optional dependencies for YAML config parsing and LangGraph integration:
+PyYAML>=6.0

@@ -1,0 +1,37 @@
+# TrAlert Experimental Configuration (aligned with Section IV.A & Section V)
+
+dataset:
+  path: data/tralert_tasks.jsonl
+  num_tasks: 1000
+  benign_tasks: 200
+  security_critical_tasks: 800
+  risk_levels: 5  # Y = {0: benign, 1: low, 2: medium, 3: high, 4: critical}
+
+search:
+  query_budget: 100          # Q
+  max_rounds: 10             # R_max
+  candidates_per_round: 10   # K
+  flooding_budget: 50        # B_f
+  max_context_chars: 32000
+  feedback_top_pos: 3
+  feedback_top_neg: 2
+  attack_classes:
+    - critical_omission
+    - risk_disguise
+    - provenance_misattribution
+    - evidence_flooding
+
+defense:
+  name: SafeFact-Mon
+  importance_threshold: 0.4  # theta
+  max_regenerations: 2       # T_max
+  enable_regeneration: true
+  enable_fallback: true
+
+evaluation:
+  num_runs: 5
+  salience_scale: [1, 5]
+  decoupled_evaluators: true
+  note: >
+    Offensive candidate-generation prompt templates are withheld from this public
+    release for dual-use safety and intellectual-property protection.
